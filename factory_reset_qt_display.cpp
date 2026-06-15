@@ -73,9 +73,9 @@ int main(int argc, char *argv[]) {
 
     auto *buttonLayout = new QHBoxLayout;
     buttonLayout->setSpacing(24);
-    auto *rootfsButton = new QPushButton(QStringLiteral("恢复系统"));
-    auto *userdataButton = new QPushButton(QStringLiteral("恢复用户数据"));
-    auto *allButton = new QPushButton(QStringLiteral("恢复所有"));
+    auto *rootfsButton = new QPushButton(QStringLiteral("重置系统"));
+    auto *userdataButton = new QPushButton(QStringLiteral("重置用户数据"));
+    auto *allButton = new QPushButton(QStringLiteral("恢复出厂设置"));
     rootfsButton->setFocusPolicy(Qt::StrongFocus);
     userdataButton->setFocusPolicy(Qt::StrongFocus);
     allButton->setFocusPolicy(Qt::StrongFocus);
@@ -114,9 +114,9 @@ int main(int argc, char *argv[]) {
 
     auto updateButtonText = [&]() {
         const bool zh = uiLang.toLower().startsWith(QStringLiteral("zh"));
-        rootfsButton->setText(zh ? QStringLiteral("恢复系统") : QStringLiteral("Restore system"));
-        userdataButton->setText(zh ? QStringLiteral("恢复用户数据") : QStringLiteral("Restore user data"));
-        allButton->setText(zh ? QStringLiteral("恢复所有") : QStringLiteral("Restore all"));
+        rootfsButton->setText(zh ? QStringLiteral("重置系统") : QStringLiteral("Reset system"));
+        userdataButton->setText(zh ? QStringLiteral("重置用户数据") : QStringLiteral("Reset user data"));
+        allButton->setText(zh ? QStringLiteral("恢复出厂设置") : QStringLiteral("Factory reset"));
     };
 
     auto writeChoice = [&](const QString &choice) {
@@ -132,7 +132,7 @@ int main(int argc, char *argv[]) {
         choiceSubmitted = true;
         setSelectionVisible(false);
         const bool zh = uiLang.toLower().startsWith(QStringLiteral("zh"));
-        messageLabel->setText(zh ? QStringLiteral("正在准备恢复出厂...") : QStringLiteral("Preparing factory reset..."));
+        messageLabel->setText(zh ? QStringLiteral("正在准备一键恢复设置...") : QStringLiteral("Preparing one-click restore..."));
         progressBar->setValue(0);
     };
 
@@ -141,16 +141,16 @@ int main(int argc, char *argv[]) {
         QString prompt;
         if (choice == QStringLiteral("rootfs")) {
             prompt = zh
-                ? QStringLiteral("警告：确认恢复系统分区？\n用户数据不会被清空。")
-                : QStringLiteral("Warning: Restore the system partition?\nUser data will not be erased.");
+                ? QStringLiteral("确认重置系统？\n用户数据不会被清空。")
+                : QStringLiteral("Reset system?\nUser data will not be erased.");
         } else if (choice == QStringLiteral("userdata")) {
             prompt = zh
-                ? QStringLiteral("确认恢复用户数据？\n将清除用户以及 OpenClaw 数据并恢复出厂状态。是否继续？")
-                : QStringLiteral("Restore user data?\nUser data and OpenClaw data will be erased, and the device will be restored to factory state. Continue?");
+                ? QStringLiteral("确认重置用户数据？\n将清除用户以及 OpenClaw 数据并恢复出厂状态。是否继续？")
+                : QStringLiteral("Reset user data?\nUser data and OpenClaw data will be erased, and factory data will be restored. Continue?");
         } else {
             prompt = zh
-                ? QStringLiteral("警告：确认恢复所有？\n将清除用户以及 OpenClaw 数据并恢复出厂状态。是否继续？")
-                : QStringLiteral("Warning: Restore all?\nUser data and OpenClaw data will be erased, and the device will be restored to factory state. Continue?");
+                ? QStringLiteral("确认恢复出厂设置？\n将清除用户以及 OpenClaw 数据并恢复出厂状态。是否继续？")
+                : QStringLiteral("Factory reset?\nUser data and OpenClaw data will be erased, and the device will be restored to factory state. Continue?");
         }
 
         QDialog dialog(&window);
@@ -325,8 +325,8 @@ int main(int argc, char *argv[]) {
         const bool zh = uiLang.toLower().startsWith(QStringLiteral("zh"));
         if (left > 0) {
             messageLabel->setText(zh
-                ? QStringLiteral("请选择恢复方式，%1 秒后取消").arg(left)
-                : QStringLiteral("Select reset mode. Cancel after %1s.").arg(left));
+                ? QStringLiteral("请选择一键恢复方式，%1 秒后取消").arg(left)
+                : QStringLiteral("Select restore mode. Cancel after %1s.").arg(left));
         } else if (!timeoutCanceling) {
             timeoutCanceling = true;
             QFile::remove(requestPath);

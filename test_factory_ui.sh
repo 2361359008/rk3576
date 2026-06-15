@@ -24,7 +24,7 @@ trap cleanup EXIT INT TERM
 
 mkdir -p /run
 rm -f "$UI_CHOICE" "$UI_REQUEST" "$UI_LOG"
-printf '请选择恢复方式\n请选择恢复方式，30 秒后默认恢复系统\n0\nzh_CN\n' > "$UI_STATUS"
+printf '请选择一键恢复方式\n请选择一键恢复方式，30 秒后默认重置系统\n0\nzh_CN\n' > "$UI_STATUS"
 
 systemctl stop gdm3 2>/dev/null || systemctl stop display-manager 2>/dev/null || true
 sleep 2
@@ -35,7 +35,7 @@ QT_QPA_EGLFS_KMS_CONFIG="$KMS_CONFIG" \
 FACTORY_RESET_UI_REQUEST="$UI_REQUEST" \
 FACTORY_RESET_UI_CHOICE="$UI_CHOICE" \
 FACTORY_RESET_UI_TIMEOUT=30 \
-"$UI_BIN" '恢复出厂设置' '请选择恢复方式' 0 0 "$UI_STATUS" >"$UI_LOG" 2>&1 &
+"$UI_BIN" '一键恢复设置' '请选择一键恢复方式' 0 0 "$UI_STATUS" >"$UI_LOG" 2>&1 &
 ui_pid=$!
 
 sleep 1

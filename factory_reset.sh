@@ -52,9 +52,9 @@ $(locale 2>/dev/null | grep -E '^(LANG|LC_MESSAGES)=' || true)"
 
 tr_title() {
     case "$1" in
-        reset) [ "$UI_LANG" = "zh_CN" ] && printf '恢复出厂设置' || printf 'FACTORY RESET' ;;
-        failed) [ "$UI_LANG" = "zh_CN" ] && printf '恢复出厂失败' || printf 'FACTORY RESET FAILED' ;;
-        complete) [ "$UI_LANG" = "zh_CN" ] && printf '恢复出厂完成' || printf 'FACTORY RESET COMPLETE' ;;
+        reset) [ "$UI_LANG" = "zh_CN" ] && printf '一键恢复设置' || printf 'ONE-CLICK RESTORE' ;;
+        failed) [ "$UI_LANG" = "zh_CN" ] && printf '一键恢复设置失败' || printf 'ONE-CLICK RESTORE FAILED' ;;
+        complete) [ "$UI_LANG" = "zh_CN" ] && printf '一键恢复设置完成' || printf 'ONE-CLICK RESTORE COMPLETE' ;;
     esac
 }
 
@@ -128,7 +128,7 @@ ask_reset_mode() {
 
     rm -f "$UI_CHOICE" "$UI_REQUEST"
     printf 'select_mode\n' > "$UI_REQUEST"
-    screen "$(tr_title reset)" "$([ "$UI_LANG" = "zh_CN" ] && printf '请选择恢复方式，60 秒后取消' || printf 'Select reset mode. Cancel in 60s.')" 0
+    screen "$(tr_title reset)" "$([ "$UI_LANG" = "zh_CN" ] && printf '请选择一键恢复方式，60 秒后取消' || printf 'Select restore mode. Cancel in 60s.')" 0
 
     while [ "$left" -gt 0 ]; do
         if [ -f "$UI_CHOICE" ]; then
@@ -195,9 +195,9 @@ UPDATE_ENGINE="/usr/bin/updateEngine"
 
 tr_msg() {
     case "$1" in
-        start) [ "$UI_LANG" = "zh_CN" ] && printf '正在启动恢复出厂流程...' || printf 'Starting factory reset' ;;
-        preparing) [ "$UI_LANG" = "zh_CN" ] && printf '正在准备恢复出厂...' || printf 'Preparing factory reset...' ;;
-        select) [ "$UI_LANG" = "zh_CN" ] && printf '请选择恢复方式...' || printf 'Select reset mode...' ;;
+        start) [ "$UI_LANG" = "zh_CN" ] && printf '正在启动一键恢复设置流程...' || printf 'Starting one-click restore' ;;
+        preparing) [ "$UI_LANG" = "zh_CN" ] && printf '正在准备一键恢复设置...' || printf 'Preparing one-click restore...' ;;
+        select) [ "$UI_LANG" = "zh_CN" ] && printf '请选择一键恢复方式...' || printf 'Select restore mode...' ;;
         verifying) [ "$UI_LANG" = "zh_CN" ] && printf '正在校验出厂镜像...' || printf 'Verifying factory image...' ;;
         detecting) [ "$UI_LANG" = "zh_CN" ] && printf '正在检测当前启动槽...' || printf 'Detecting current slot...' ;;
         flashing) [ "$UI_LANG" = "zh_CN" ] && printf '正在刷写备用系统分区...' || printf 'Flashing inactive system slot...' ;;
@@ -205,7 +205,7 @@ tr_msg() {
         checking) [ "$UI_LANG" = "zh_CN" ] && printf '正在检查文件系统...' || printf 'Checking filesystem...' ;;
         restoring_userdata) [ "$UI_LANG" = "zh_CN" ] && printf '正在恢复 /home 和 /opt 出厂数据...' || printf 'Restoring /home and /opt factory data...' ;;
         switching) [ "$UI_LANG" = "zh_CN" ] && printf '正在切换到恢复后的系统...' || printf 'Switching to restored system...' ;;
-        completed) [ "$UI_LANG" = "zh_CN" ] && printf '恢复出厂已完成，即将重启...' || printf 'Factory reset completed. Rebooting...' ;;
+        completed) [ "$UI_LANG" = "zh_CN" ] && printf '一键恢复设置已完成，即将重启...' || printf 'One-click restore completed. Rebooting...' ;;
     esac
 }
 
