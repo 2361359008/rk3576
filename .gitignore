@@ -1,0 +1,10 @@
+﻿*.img
+*.img.gz
+*.iso
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.bin
+*.fw
+*.pack

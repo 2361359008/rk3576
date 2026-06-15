@@ -1,0 +1,60 @@
+#!/bin/bash
+# Non-interactive power/reboot diagnostic snapshot.
+# Each step prints progress so it never *looks* hung; every external
+# command is wrapped in `timeout` so the script always terminates.
+
+set -u
+OUT=/tmp/pwr
+mkdir -p "$OUT"
+
+step() { echo "[snapshot_power] $*"; }
+run()  {
+    # run <label> <outfile> <timeout-seconds> -- <cmd...>
+    local label=$1 outfile=$2 t=$3; shift 3
+    [ "$1" = "--" ] && shift
+    step "$label ..."
+    timeout "${t}s" "$@" >"$outfile" 2>&1
+    local rc=$?
+    if [ $rc -eq 124 ]; then
+        echo "[TIMEOUT after ${t}s] $*" >>"$outfile"
+        step "$label TIMEOUT"
+    else
+        step "$label done (rc=$rc)"
+    fi
+}
+
+run "date"           "$OUT/date.txt"            5  -- date
+run "uptime"         "$OUT/uptime.txt"          5  -- uptime
+run "who"            "$OUT/who.txt"             5  -- who
+run "last"           "$OUT/last.txt"            10 -- last -x -n 50 reboot shutdown
+run "list-boots"     "$OUT/boots.txt"           20 -- journalctl --list-boots --no-pager
+run "journal -b"     "$OUT/journal_current.txt" 60 -- journalctl -b --no-pager -n 5000
+run "journal -k"     "$OUT/journal_kernel.txt"  60 -- journalctl -k --no-pager -n 5000
+run "dmesg"          "$OUT/dmesg.txt"           15 -- dmesg
+run "timers"         "$OUT/timers.txt"          10 -- systemctl list-timers --all --no-pager
+run "unit-files"     "$OUT/units_power_all.txt" 15 -- systemctl list-unit-files --no-pager
+grep -iE "power|sleep|suspend|hibernate|toybrick|watchdog|idle|tlp|upower|gnome-power" \
+    "$OUT/units_power_all.txt" > "$OUT/units_power.txt" 2>&1 || true
+run "ps"             "$OUT/ps.txt"              10 -- ps -ef
+cat /proc/cmdline    > "$OUT/cmdline.txt"     2>&1
+cat /proc/uptime     > "$OUT/proc_uptime.txt" 2>&1
+ls /sys/firmware 2>/dev/null > "$OUT/firmware.txt"
+
+step "power_sysfs ..."
+{
+    for f in /sys/power/state /sys/power/disk /sys/power/wakeup_count \
+             /sys/module/usbcore/parameters/autosuspend; do
+        [ -e "$f" ] && echo "==> $f" && cat "$f" 2>/dev/null
+    done
+} > "$OUT/power_sysfs.txt" 2>&1
+step "power_sysfs done"
+
+RED='reset|reboot|panic|oops|wdt|watchdog|temperature|thermal|cooling|under-?volt|brownout|over-?heat|throttl|emerg|critical|killed|oom-kill|oom_reaper|signal'
+PWR='shutdown|poweroff|halt|reboot|going down|idle action|power button|key.*power|key.*135|key.*116'
+
+grep -iE "$RED" "$OUT/journal_kernel.txt" | head -200 > "$OUT/kernel_redflags.txt"
+grep -iE "$RED" "$OUT/dmesg.txt"          | head -200 > "$OUT/dmesg_redflags.txt"
+grep -iE "$PWR" "$OUT/journal_current.txt"| head -200 > "$OUT/journal_pwr.txt"
+
+ls -l "$OUT"
+echo "[snapshot_power] DONE"

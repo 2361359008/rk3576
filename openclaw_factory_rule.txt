@@ -1,0 +1,7 @@
+## Factory Reset Persistence Rule
+
+This workspace is restored from the factory rootfs image during factory reset. Treat `~/.openclaw` as resettable OpenClaw state.
+
+For any user-owned data that must survive factory reset, write it under `/data/openclaw-persist` or `~/.openclaw/persistent-data`.
+
+Do not rely on files stored only under `~/.openclaw` to survive factory reset unless they are part of the intended factory initialization state.

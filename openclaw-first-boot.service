@@ -1,0 +1,21 @@
+[Unit]
+Description=OpenClaw first-boot setup (/data dirs + factory image)
+DefaultDependencies=yes
+After=local-fs.target
+Before=factory-reset-monitor.service openclaw-factory-init.service
+ConditionPathExists=|!/data/factory/rootfs.img.gz
+ConditionPathExists=|!/data/factory/rootfs.img.gz.sha256
+ConditionPathExists=|!/data/openclaw-template
+ConditionPathExists=|!/data/openclaw-template.factory
+ConditionPathExists=|!/data/openclaw-persist
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/openclaw_first_boot.sh
+RemainAfterExit=yes
+TimeoutStartSec=900
+StandardOutput=journal+console
+StandardError=journal+console
+
+[Install]
+WantedBy=multi-user.target

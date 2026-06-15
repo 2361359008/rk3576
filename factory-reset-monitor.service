@@ -1,0 +1,15 @@
+[Unit]
+Description=Factory Reset Button Monitor (Long Press GPIO)
+After=basic.target systemd-udev-settle.service
+Wants=systemd-udev-settle.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/bin/factory_reset_key_monitor.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target graphical.target default.target
