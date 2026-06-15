@@ -149,7 +149,7 @@ int main(int argc, char *argv[]) {
                 : QStringLiteral("Reset user data?\nUser data and OpenClaw data will be erased, and factory data will be restored. Continue?");
         } else {
             prompt = zh
-                ? QStringLiteral("确认恢复出厂设置？\n将清除用户以及 OpenClaw 数据并恢复出厂状态。是否继续？")
+                ? QStringLiteral("确认恢复出厂设置？\n将清除所有数据并恢复出厂状态。是否继续？")
                 : QStringLiteral("Factory reset?\nUser data and OpenClaw data will be erased, and the device will be restored to factory state. Continue?");
         }
 
